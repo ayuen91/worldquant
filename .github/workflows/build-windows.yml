@@ -1,0 +1,27 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build standalone executable
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --noconfirm --clean --onefile --windowed --name BRAIN_Alpha_Builder brain_alpha_builder.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: BRAIN-Alpha-Builder-Windows
+          path: dist/BRAIN_Alpha_Builder.exe
+          retention-days: 30

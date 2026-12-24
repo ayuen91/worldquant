@@ -1,0 +1,22 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "pyinstaller>=6,<7"
+      - run: pyinstaller --onefile --windowed --name BRAIN_Alpha_Builder brain_alpha_builder.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BRAIN-Alpha-Builder-Windows
+          path: dist/BRAIN_Alpha_Builder.exe
+          if-no-files-found: error
